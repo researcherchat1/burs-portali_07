@@ -12,6 +12,7 @@ const NEXT_PUBLIC_SERVER_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   : process.env.__NEXT_PRIVATE_ORIGIN || 'http://localhost:3000'
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   // Chrome bu kompüterdə localhost-u açmır. Sayt 127.0.0.1-dən açılır.
   // Bu ünvan icazəli olmasa, admin səhifəsinin skriptləri 403 alır və ekran boş qalır.
   allowedDevOrigins: ['127.0.0.1'],
