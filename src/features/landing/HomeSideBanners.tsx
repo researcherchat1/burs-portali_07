@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import React from 'react'
 
-import { getSideBanners, type HomeSideBanner, type SideBannerPlacement } from './homeSideBanners'
+import { getSideBanners, type HomeSideBanner, type SideBannerPlacement } from './sideBannerData'
 
 const slotWidth = 240
 const slotHeight = 560

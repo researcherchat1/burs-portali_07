@@ -127,7 +127,7 @@ export async function getKursFilterOptions() {
     ...new Set(
       kurslar.docs
         .map((d) => (d as Kurslar).language)
-        .filter((l): l is string => Boolean(l?.trim())),
+        .filter((l): l is (typeof languageOptions)[number]['value'] => Boolean(l?.trim())),
     ),
   ]
 

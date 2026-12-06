@@ -18,8 +18,8 @@ export const Musteriler: CollectionConfig = {
   auth: {
     forgotPassword: {
       generateEmailSubject: () => 'Şifrəni bərpa et',
-      generateEmailHTML: ({ token }) => {
-        const url = passwordResetUrl(token || '')
+      generateEmailHTML: (args) => {
+        const url = passwordResetUrl(args?.token || '')
         return `<p>Şifrənizi yeniləmək üçün linkə keçin.</p><p><a href="${url}">${url}</a></p><p>Link təxminən 1 saat etibarlıdır. Bu istəyi siz göndərməmisinizsə, məktubu nəzərə almayın.</p>`
       },
     },

@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { slugField } from 'payload'
 
 import {
   BlocksFeature,
@@ -216,11 +217,10 @@ export const Posts: CollectionConfig = {
         },
       ],
     },
-    {
+    slugField({
       name: 'slug',
-      type: 'slug',
       useAsSlug: 'title',
-    },
+    }),
   ],
   hooks: {
     afterChange: [revalidatePost],

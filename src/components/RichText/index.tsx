@@ -1,8 +1,8 @@
 import { MediaBlock } from '@/blocks/MediaBlock/Component'
-import {
+import type {
+  DefaultNodeTypes,
   SerializedBlockNode,
   SerializedLinkNode,
-  WithDefaultNodes,
 } from '@payloadcms/richtext-lexical'
 import type { SerializedEditorState } from '@payloadcms/richtext-lexical/lexical'
 import {
@@ -16,18 +16,16 @@ import { CodeBlock, CodeBlockProps } from '@/blocks/Code/Component'
 import type {
   BannerBlock as BannerBlockProps,
   CallToActionBlock as CTABlockProps,
+  CodeBlock as CodeBlockFields,
   MediaBlock as MediaBlockProps,
 } from '@/payload-types'
 import { BannerBlock } from '@/blocks/Banner/Component'
 import { CallToActionBlock } from '@/blocks/CallToAction/Component'
 import { cn } from '@/utilities/ui'
 
-type NodeTypes = WithDefaultNodes<
-  | SerializedBlockNode<BannerBlockProps>
-  | SerializedBlockNode<CTABlockProps>
-  | SerializedBlockNode<CodeBlockProps>
-  | SerializedBlockNode<MediaBlockProps>
->
+type NodeTypes =
+  | DefaultNodeTypes
+  | SerializedBlockNode<BannerBlockProps | CTABlockProps | CodeBlockFields | MediaBlockProps>
 
 const internalDocToHref = ({ linkNode }: { linkNode: SerializedLinkNode }) => {
   const { value, relationTo } = linkNode.fields.doc!
@@ -53,7 +51,9 @@ const jsxConverters: JSXConvertersFunction<NodeTypes> = ({ defaultConverters }) 
         disableInnerContainer={true}
       />
     ),
-    code: ({ node }) => <CodeBlock className="col-start-2" {...node.fields} />,
+    code: ({ node }) => (
+      <CodeBlock className="col-start-2" {...(node.fields as CodeBlockProps)} />
+    ),
     cta: ({ node }) => <CallToActionBlock {...node.fields} />,
   },
 })
