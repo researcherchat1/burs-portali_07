@@ -1,6 +1,6 @@
 # Layihə idarəsi
 
-Qeyd tarixi: 2026-11-01.
+Qeyd tarixi: 2026-12-06.
 
 Bu fayl iş siyahısıdır. Backlog bütün açıq işləri saxlayır. Sprint 1 yalnız saytın canlıya çıxmasını əhatə edir.
 
@@ -9,20 +9,22 @@ Bu fayl iş siyahısıdır. Backlog bütün açıq işləri saxlayır. Sprint 1 
 ### Brend
 
 - Yeni loqo dizayn ediləcək.
-- Brend adı seçiləcək.
+- Brend adı seçiləcək. *(Domen `altius.az` alınıb; brend adı hələ ayrıca bağlanmayıb.)*
 - Bir şüar seçiləcək.
-- Brendə uyğun domen adı seçiləcək.
+- [x] Brendə uyğun domen adı seçildi: `altius.az` (online.az + Cloudflare).
 
 ### Development
 
 - Kənar bannerlərin ölçüləri qaydasına salınacaq. İki banner saytda görünür. Ölçü hələ bu siyahıda açıqdır.
-- Heronun kənar ölçüləri qaydasına salınacaq.
-- Şifrəmi unutdum mexanizmi qurulacaq.
+- Heronun kənar ölçüləri qaydasına salınacaq. Hero oxları hazırdır; xarici ölçü hələ açıqdır.
+- [x] Şifrəmi unutdum mexanizmi quruldu (müştəri səhifələri + Brevo).
 - Ümumi arxa fon və dizayn təşkil ediləcək.
 - Sosial media səhifələri hazırlanacaq və linkləri sayta bağlanacaq.
 - Məxfilik siyasəti və istifadə şərtləri üçün material hazırlanıb səhifələrə qoyulacaq. Səhifələrin özü artıq var. İçindəki mətn nümunədir.
-- Sağlam bir server seçiləcək.
+- [x] Server seçildi: AWS Lightsail (Frankfurt, 2 GB). Deploy davam edir.
 - Məzmunlar hazırlanacaq və sayta daxil ediləcək.
+- Dark mode bağlıdır (`darkModeEnabled = false`). Lazım olanda açıla bilər.
+- Poçt göndərəni sonradan `altius.az` ünvanına keçiriləcək.
 
 ### Gələcək heyət
 
@@ -39,7 +41,8 @@ Sprint 1 saytın canlıya çıxmasıdır. Bu siyahıdan kənar iş bu sprintə d
 
 - Kənar bannerlərin ölçüləri qaydasına salınsın.
 - Heronun kənar ölçüləri qaydasına salınsın.
-- Şifrəmi unutdum mexanizmi qurulsun.
+- [x] Şifrəmi unutdum mexanizmi qurulsun.
 - Brend adı seçilsin.
-- Brendə uyğun domen adı seçilsin.
-- Sağlam bir server seçilsin.
+- [x] Brendə uyğun domen adı seçilsin (`altius.az`).
+- [x] Server seçilsin (AWS Lightsail).
+- Lightsail-də Docker deploy tam açılsın və `altius.az` canlı yoxlanılsın.

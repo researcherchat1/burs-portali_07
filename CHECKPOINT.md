@@ -1,7 +1,7 @@
 # Checkpoint — Burs Portalı
 
-**Versiya:** `v37`  
-**Tarix:** 2026-10-12
+**Versiya:** `v38`  
+**Tarix:** 2026-12-06
 
 ### Versiya tarixçəsi
 
@@ -44,6 +44,7 @@
 | v35 | 2026-10-10 | Kurslar: admin, /kurslar, detal, ana səhifə paneli, 8 seed kurs |
 | v36 | 2026-10-11 | FAQ ana səhifədən çıxdı. Açılan suallar `/faq` səhifəsindədir |
 | v37 | 2026-10-12 | Footer: 3 sütun, altda müəllif sətri və Light |
+| v38 | 2026-12-06 | Şifrə bərpası + Brevo; dark mode bağlı; domen `altius.az`; Lightsail deploy hazırlığı |
 
 ## Protokol 1 (dəyişməz)
 
@@ -91,14 +92,19 @@
 - **MVP:** dolu burslar, sertifikat yönləndirmələri, az banner, müştəri kabineti. SAAS, blog, reytinq və ödəniş canlıdan sonra
 - **Kurslar (v35):** ayrı `kurslar` kolleksiyası, `/kurslar` + filter, `/kurslar/[slug]`, ana səhifə paneli, menyu. Seed: `pnpm seed:kurslar` (yalnız `[seed-kurs-v1]`). Kabinetdə saxla, banner və sayğac yoxdur
 - **FAQ (v36):** açılan suallar ana səhifədə yox, `/faq` səhifəsindədir. Məlumat admin FAQ qlobalında qalır
-- **Footer (v37):** Marka, Hüquqi, Sosial. Ən altda müəllif sətri və Light. Yeni sütun və link admin **Footer** qlobalından əlavə olunur
+- **Footer (v37):** Marka, Platforma, Sosial, Hüquqi. Platformada **Əlaqə** linki `/elaqe`-ə gedir. Footer Light düyməsi çıxarılıb. Dark mode kodda qalır, amma `darkModeEnabled = false` ilə hər yerdə bağlıdır
+- **Şifrə bərpası (v38):** müştəri üçün `/sifreni-unutdum` və `/sifreni-berpa/[token]`. Payload `forgotPassword` / `resetPassword`. Poçt Brevo SMTP ilə gedir (`@payloadcms/email-nodemailer`). Göndərən hələ Gmail/Brevo ünvanıdır; `altius.az` göndərən kimi hələ bağlanmayıb
+- **Domen və poçt qəbulu (v38):** `altius.az` online.az-dan alınıb. DNS Cloudflare-dədir. `info@altius.az` → `hans.berlin.education@gmail.com` (Email Routing, yoxlanılıb)
+- **Prod server (v38):** AWS Lightsail, Frankfurt, Ubuntu 24.04, 2 GB RAM, IP `35.158.173.229`. Docker + Compose hazırdır. Production `Dockerfile` / `docker-compose.yml` (pnpm, standalone, mongo:7) GitHub `main`-dədir. Build TypeScript xətaları təmizlənib (`46f66c5`). Deploy hələ tamamlanmayıb: serverdə `git pull` + `docker compose up -d --build` gözlənilir
+- **Agentlər:** Cursor söhbətində ad **Burs**, Gemini söhbətində ad **Cem**. Sirrlər `stra_creds.md`-dədir (git-ə düşmür)
 
 ## Növbəti addım (təklif)
 
-→ MVP: ana səhifədə yalnız açıq burslar, sonra sertifikat yönləndirmələri (icazə)
+→ Lightsail-də son `docker compose up -d --build`, Cloudflare A qeydi, canlı yoxlama. Sonra MVP məzmun işləri
 
 ## Qeyd
 
 - **Qərar (SaaS və digər repolar):** ikinci kök yox. Üsul = **köçür + budama**
 - “Yalnız nümunəyə baxıb sıfırdan yazmaq” — **seçilməyib**
 - Konstitusiya: izinsiz kod yox; CMD Ayxana verilir; PowerShell yox; əvvəl `cd`
+- **Commit nömrələmə (2026-12-06):** `46f66c5` sayca **06**-cı commit sayılır. Bundan sonrakı hər commit mesajında sıra nömrəsi yazılır: **07**, **08**, **09**, **10**… Agent bunu Ayxan deməsə belə özü yazır.

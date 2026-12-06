@@ -1,10 +1,14 @@
 # Burs Portalı — yeni söhbət üçün giriş
 
-**Canlı vəziyyət:** `CHECKPOINT.md` → **v37** (2026-10-12)  
+**Canlı vəziyyət:** `CHECKPOINT.md` → **v38** (2026-12-06)  
 **Qaydalar:** `Konstitusiya.md`  
 Bu fayl köhnə söhbəti əvəz edir. Tarixçənin tam siyahısı checkpoint-dədir.
 
-Yeni söhbətin ilk işi: bu fayl, `Konstitusiya.md`, `CHECKPOINT.md` və `development-desk.md` oxunsun. Sonra kod.
+Yeni söhbətin ilk işi: bu fayl, `Konstitusiya.md`, `CHECKPOINT.md`, `development-desk.md` və (lazımdırsa) `stra_creds.md` oxunsun. Sonra kod.
+
+**Agent adları:** Cursor = **Burs**. Gemini = **Cem**.
+
+**Commit nömrələmə:** `46f66c5` = **06**. Növbəti commitlər mesajında **07**, **08**, **09**… yazılır. Ayxan deməsə belə agent özü əlavə edir.
 
 **Ad:** `boiler` = `SaaS-Boilerplate-main` (UI mənbəyi). Clerk və onun verilənlər bazası gəlmir.
 
@@ -21,7 +25,9 @@ Kontent (səhifə, qaydalar, gələcək korporativ blog) burs elanından **ayrı
 - İctimai sayt: ana səhifə, burs siyahısı və filter, burs detalı, rəsmi link. Kurslar eyni axınla: panel, `/kurslar`, detal, **Kursa keç**. Pricing və sponsorlar ana səhifədə, admin-dən. FAQ ayrıca `/faq` səhifəsindədir. Footer admin-dəndir.
 - Dillər (plan): AZ / RU / EN. Tam i18n hələ yoxdur.
 - Admin: burslar, kurslar, səhifələr, menyu, footer, rollar (rollar hələ yoxdur).
-- Müştəri hesabı: giriş, profil, saxlanmış burslar.
+- Müştəri hesabı: giriş, profil, saxlanmış burslar, şifrə bərpası (`/sifreni-unutdum`).
+- Domen: `altius.az` (online.az + Cloudflare). Gələn poçt: `info@altius.az` → Gmail.
+- Göndərilən poçt (şifrə bərpası): Brevo SMTP. Prod server: AWS Lightsail (deploy davam edir).
 - Pullu təbəqə: SAAS paketləri, reklam bannerləri, korporativ blog.
 - Sayğaclar: gündəlik istifadəçi və platforma–müştəri statistikası, admin-də.
 
@@ -62,20 +68,24 @@ Müştəri hesabı hazırdır. Banner ana səhifədə, `/burslar` siyahısında 
 - Bannerlər: admin kolleksiyası + ana səhifə, `/burslar` və burs detalı sol/sağ kənar (geniş ekran, hər tərəfdə bir ədəd).
 - Kurslar (v35): admin `kurslar`, ana səhifə paneli, `/kurslar` (universitet, kateqoriya, dil), `/kurslar/[slug]`. Seed: `pnpm seed:kurslar` və ya dev-də `GET /next/seed-kurslar`. Yalnız `[seed-kurs-v1]` yazılan kurslar yenilənir. Saxlanmış kurs, kurs banneri və kurs sayğacı yoxdur.
 - FAQ (v36): sual-cavab açılan siyahısı `/faq` səhifəsindədir. Ana səhifədə FAQ paneli yoxdur. Məlumat admin FAQ qlobalındadır.
-- Footer (v37): üç sütun (Marka, Hüquqi, Sosial). Ən altda müəllif sətri və Light. Yeni sütun və link admin Footer qlobalından əlavə olunur. Əlaqə və FAQ footerdə yoxdur.
+- Footer (v37+): Marka, Platforma, Sosial, Hüquqi. Platformada **Əlaqə** → `/elaqe`. Light düyməsi footerdən çıxıb. Dark mode `darkModeEnabled = false` ilə bağlıdır (kod silinməyib).
+- Şifrə bərpası (v38): müştəri link axını + Brevo. Admin üçün Payload-un öz `/admin` forgot/reset yolu poçt qoşulandan sonra yoxlanılacaq.
+- Hero: yalnız yan oxlar slayd dəyişir; nöqtələr göstərici kimi qalır.
+- Production paket (v38): `output: 'standalone'`, pnpm `Dockerfile`, `docker-compose.yml` (`payload` + `mongo:7`). Reverse proxy compose-da yoxdur; SSL Cloudflare-də qalmalıdır.
 
 ## Qalan işlər (MVP, canlıya çıxış)
 
-Məqsəd tez canlıya çıxmaqdır. MVP: dolu burslar, sertifikat yönləndirmələri, az banner, müştəri kabineti. Kabinet və banner mexanizmi hazırdır.
+Məqsəd tez canlıya çıxmaqdır. MVP: dolu burslar, sertifikat yönləndirmələri, az banner, müştəri kabineti. Kabinet, banner mexanizmi və şifrə bərpası hazırdır.
 
-1. **Açıq burslar** — ana səhifədə vaxtı keçmiş elan önə çıxmasın.
-2. **Sertifikat yönləndirmələri** — siyahı və qısa səhifə. Ana səhifədə bursun yanında görünsün.
-3. **Pricing vitrini** — canlı saytda söndürülsün. Paket hələ satılmır.
-4. **Haqqında** — saytı kimin idarə etdiyi, qısa səhifə.
-5. **Real məzmun** — 20 test bursu canlıya çıxmasın. Yerini real elan və bir neçə sertifikat linki tutsun.
-6. **Banner məzmunu** — mexanizm hazırdır. Reklam yoxdursa tərəflər boş qalır.
-7. **Prod** — server, domen, prod bazası. İndi lokal Mongo.
+1. **Prod deploy** — Lightsail-də konteynerlərin canlı açılması, Cloudflare A qeydi, `.env` / media / Mongo dump köçürməsi.
+2. **Açıq burslar** — ana səhifədə vaxtı keçmiş elan önə çıxmasın.
+3. **Sertifikat yönləndirmələri** — siyahı və qısa səhifə. Ana səhifədə bursun yanında görünsün.
+4. **Pricing vitrini** — canlı saytda söndürülsün. Paket hələ satılmır.
+5. **Haqqında** — saytı kimin idarə etdiyi, qısa səhifə.
+6. **Real məzmun** — 20 test bursu canlıya çıxmasın. Yerini real elan və bir neçə sertifikat linki tutsun.
+7. **Banner məzmunu** — mexanizm hazırdır. Reklam yoxdursa tərəflər boş qalır.
 8. **Google Analytics** — ölçmə nömrəsi (`G-...`) gələndə qoşulur. Açılışı saxlamır.
+9. **Poçt göndərəni** — domen hazır olanda Brevo/Cloudflare ilə `altius.az` göndərən ünvanı.
 
 ## Canlıdan sonra
 
@@ -91,8 +101,10 @@ Məqsəd tez canlıya çıxmaqdır. MVP: dolu burslar, sertifikat yönləndirmə
 
 | Fayl | Etibar |
 |------|--------|
-| `CHECKPOINT.md` | Canlı status və v1–v19 |
+| `CHECKPOINT.md` | Canlı status və versiya tarixçəsi |
 | `development-desk.md` | Development boyu qəbul olunan dəyişən qərarlar |
+| `stra_creds.md` | Sirrlər və hesablar (git-ə düşmür) |
+| `project-management.md` | Backlog və sprint siyahısı |
 | `Konstitusiya.md` | Məcburi qaydalar |
 | `PHASE-2-BURSAR-PLAN.md` | Dilim statusları (A–F ✅). “Artıq var” cədvəli köhnəlib |
 | `PHASE-1-IMPL-PLAN.md` | Mərhələ 1 dilimləri ✅ |
@@ -104,10 +116,11 @@ Məqsəd tez canlıya çıxmaqdır. MVP: dolu burslar, sertifikat yönləndirmə
 Server komutu istənəndə şərhsiz, yalnız aşağıdakı iki sətir (Konstitusiya §2):
 
 ```bat
-cd /d c:\Users\aykhan.asgarli\Downloads\burs-portal
+cd /d "C:\Users\new user\Downloads\burs-portal-main"
 pnpm dev
 ```
 
-Ünvanlar: `http://localhost:3000` · `/burslar` · `/admin`
+Ünvanlar: `http://127.0.0.1:3000` · `/burslar` · `/admin`  
+(Chrome-da `localhost` DNS uğursuz ola bilər; `127.0.0.1` istifadə olunur.)
 
 Demo boilerplate (yalnız baxış): https://react-saas.com

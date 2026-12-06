@@ -1,0 +1,11 @@
+---
+description: Number every git commit message sequentially from 07 onward
+alwaysApply: true
+---
+
+# Commit nömrələmə
+
+- `46f66c5` = **06**. `e88788e` = **07**.
+- Bundan sonra yaradılan hər commit mesajında sıra nömrəsi yazılır: **08**, **09**, **10**…
+- Ayxan deməsə belə agent özü əlavə edir.
+- Format nümunəsi: `08 — qısa mesaj`.
