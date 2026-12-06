@@ -15,7 +15,12 @@ import { generateMeta } from '@/utilities/generateMeta'
 import PageClient from './page.client'
 import { LivePreviewListener } from '@/components/LivePreviewListener'
 
+export const dynamic = 'force-dynamic'
+
 export async function generateStaticParams() {
+  // Build zamanı Mongo/.env olmaya bilər; sirrlər Git-ə yazılmır.
+  if (!process.env.PAYLOAD_SECRET) return []
+
   const payload = await getPayload({ config: configPromise })
   const posts = await payload.find({
     collection: 'posts',

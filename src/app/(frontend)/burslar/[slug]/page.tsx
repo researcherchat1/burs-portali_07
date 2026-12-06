@@ -15,6 +15,8 @@ type Args = {
 }
 
 export async function generateStaticParams() {
+  // Build zamanı Mongo/.env olmaya bilər. Səhifə force-dynamic-dir.
+  if (!process.env.PAYLOAD_SECRET) return []
   const slugs = await getPublishedBursSlugs()
   return slugs.map((slug) => ({ slug }))
 }
