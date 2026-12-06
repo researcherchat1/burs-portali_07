@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "build": "cross-env NODE_OPTIONS=--no-deprecation payload build",
+    "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
     "postbuild": "next-sitemap --config next-sitemap.config.cjs",
     "dev": "cross-env NODE_OPTIONS=\"--no-deprecation --use-system-ca\" next dev",
     "dev:prod": "cross-env NODE_OPTIONS=--no-deprecation rm -rf .next && pnpm build && pnpm start",
@@ -86,7 +86,7 @@
     "vitest": "5.0.0"
   },
   "engines": {
-    "node": ">=24.15.0",
+    "node": ">=22.15.0",
     "pnpm": "^9 || ^10 || ^11"
   },
   "pnpm": {
