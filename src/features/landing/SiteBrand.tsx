@@ -18,6 +18,6 @@ export const SiteBrand = (props: { isTextHidden?: boolean; name?: string }) => (
       <rect x="15" y="4" width="6" height="16" rx="1" />
       <path d="M4 20h14" />
     </svg>
-    {!props.isTextHidden && <span>{props.name || 'Burs Portalı'}</span>}
+    {!props.isTextHidden && <span>{props.name || 'altius.az'}</span>}
   </div>
 )
